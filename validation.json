@@ -1,0 +1,58 @@
+{
+  "media": [
+    {
+      "src": "file:///D:/website/geoart_website/static/videos/introduction.mp4",
+      "width": 1280,
+      "height": 720,
+      "duration": 137.2
+    },
+    {
+      "src": "file:///D:/website/geoart_website/static/videos/standard.mp4",
+      "width": 256,
+      "height": 256,
+      "duration": 2.2
+    },
+    {
+      "src": "file:///D:/website/geoart_website/static/videos/self-refine.mp4",
+      "width": 256,
+      "height": 256,
+      "duration": 2.2
+    },
+    {
+      "src": "file:///D:/website/geoart_website/static/videos/geoart.mp4",
+      "width": 256,
+      "height": 256,
+      "duration": 2.2
+    }
+  ],
+  "paused": true,
+  "copied": true,
+  "fallback": true,
+  "responsive": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "images": true,
+      "anchors": true
+    },
+    {
+      "width": 768,
+      "scrollWidth": 768,
+      "images": true,
+      "anchors": true
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390,
+      "images": true,
+      "anchors": true
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320,
+      "images": true,
+      "anchors": true
+    }
+  ],
+  "errors": []
+}

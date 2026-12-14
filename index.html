@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GeoART: training-free geometry-aware refinement for camera-conditioned video diffusion.">
+  <meta name="citation_title" content="GeoART: Geometry-Aware Refinement via Test-Time Scaling for Camera-Conditioned Video Diffusion">
+  <meta name="citation_author" content="Yang, Liudi"><meta name="citation_author" content="Liu, Ziyuan">
+  <meta name="citation_conference_title" content="3DV 2027">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.25273">
+  <meta name="theme-color" content="#1e293b">
+  <title>GeoART | Geometry-Aware Refinement</title>
+  <link rel="stylesheet" href="static/style.css">
+  <script defer src="static/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#abstract">Skip to content</a>
+<main>
+  <header class="hero wrap">
+    <p class="venue">3DV 2027</p>
+    <h1>GeoART: Geometry-Aware Refinement via Test-Time Scaling for Camera-Conditioned Video Diffusion</h1>
+    <p class="authors"><a href="https://scholar.google.com/citations?user=W22lURwAAAAJ&amp;hl=en">Liudi Yang</a><sup>1</sup>, Ziyuan Liu<sup>2</sup></p>
+    <p class="affiliations"><span><sup>1</sup> University of Freiburg</span><span><sup>2</sup> Huawei Heisenberg Research Center, Munich</span></p>
+    <nav class="links" aria-label="Project resources">
+      <a class="button" href="https://arxiv.org/abs/2610.25273">Paper</a>
+      <a class="button" href="https://arxiv.org/pdf/2610.25273">PDF</a>
+      <a class="button" href="#video">Video</a>
+      <a class="button" href="#results">Results</a>
+      <a class="button" href="#citation">Citation</a>
+    </nav>
+  </header>
+
+  <section class="wrap intro" id="video" aria-label="GeoART introduction video">
+    <video controls playsinline preload="metadata" poster="static/images/introduction.jpg" aria-label="GeoART introduction video"><source src="static/videos/introduction.mp4" type="video/mp4">Your browser does not support video. <a href="static/videos/introduction.mp4">Download the introduction video.</a></video>
+    <p class="caption">Geometry-aware self-refinement for more consistent camera-controlled video generation.</p>
+  </section>
+
+  <section class="band" id="abstract"><div class="prose">
+    <h2>Abstract</h2>
+    <p>Camera-conditioned video diffusion models can struggle to follow a prescribed camera path and maintain consistent geometry. GeoART improves camera control through training-free, geometry-aware test-time scaling. At selected denoising steps, it generates multiple local refinement candidates and evaluates them with a geometry prior. A confidence gate reduces the influence of unreliable geometric evidence, while rank-calibrated probabilistic selection combines score magnitude and relative rank to choose the next refinement state. Experiments show improvements in camera controllability, multi-view consistency, and visual quality without retraining or modifying the pretrained video diffusion model.</p>
+  </div></section>
+
+  <section class="wrap section">
+    <h2>Better geometry through self-refinement</h2>
+    <p class="lead">Use geometry to evaluate candidate refinements at inference time.</p>
+    <figure><a class="figure-link" href="static/images/teaser.webp" aria-label="Open the GeoART overview at full resolution"><img src="static/images/teaser.webp" width="2200" height="622" alt="Overview of GeoART and comparisons with existing video sampling methods" loading="lazy"></a><figcaption>GeoART improves camera fidelity and geometric consistency through inference-time self-refinement.</figcaption></figure>
+  </section>
+
+  <section class="band"><div class="wrap">
+    <h2>Method</h2>
+    <p class="lead">Explore candidates, assess their geometry, and select a promising refinement.</p>
+    <figure><a class="figure-link" href="static/images/method.webp" aria-label="Open the GeoART method at full resolution"><img src="static/images/method.webp" width="2200" height="1213" alt="GeoART framework showing candidate generation, confidence-gated geometry evaluation, and probabilistic selection" loading="lazy"></a><figcaption>At selected denoising steps, GeoART evaluates local refinement candidates and returns the selected state to the original sampling process.</figcaption></figure>
+    <div class="steps">
+      <div><h3>Generate candidates</h3><p>Branch from a shared prediction using independent perturbations to explore local refinement directions.</p></div>
+      <div><h3>Evaluate geometry</h3><p>Score the candidates using geometric evidence, with a confidence gate to suppress unreliable observations.</p></div>
+      <div><h3>Select and refine</h3><p>Sample the next state using both score magnitude and relative rank, then continue denoising.</p></div>
+    </div>
+  </div></section>
+
+  <section class="wrap section" id="results">
+    <h2>Qualitative results</h2>
+    <p class="lead">Comparisons with existing sampling and self-refinement methods.</p>
+    <figure><a class="figure-link" href="static/images/baseline_comparison.webp" aria-label="Open the qualitative comparison at full resolution"><img src="static/images/baseline_comparison.webp" width="2200" height="1706" alt="Qualitative comparison of GeoART with baseline methods across camera-controlled video generation examples" loading="lazy"></a><figcaption>GeoART improves geometric consistency and camera alignment across challenging viewpoints.</figcaption></figure>
+  </section>
+
+  <section class="band"><div class="wrap">
+    <h2>Video comparison</h2>
+    <p class="lead">The same example generated with standard sampling, self-refinement, and GeoART.</p>
+    <div class="comparison-controls" hidden><button type="button" class="copy" id="play-comparison">Play all</button><button type="button" class="copy" id="restart-comparison">Restart all</button></div>
+    <div class="video-grid" id="comparison-videos">
+      <figure><video controls muted loop playsinline preload="metadata" poster="static/images/standard.jpg" aria-label="Standard sampling result"><source src="static/videos/standard.mp4" type="video/mp4">Your browser does not support video. <a href="static/videos/standard.mp4">Download the standard sampling result.</a></video><figcaption>Standard sampling</figcaption></figure>
+      <figure><video controls muted loop playsinline preload="metadata" poster="static/images/self-refine.jpg" aria-label="Self-refinement result"><source src="static/videos/self-refine.mp4" type="video/mp4">Your browser does not support video. <a href="static/videos/self-refine.mp4">Download the self-refinement result.</a></video><figcaption>Self-refinement</figcaption></figure>
+      <figure class="ours"><video controls muted loop playsinline preload="metadata" poster="static/images/geoart.jpg" aria-label="GeoART result"><source src="static/videos/geoart.mp4" type="video/mp4">Your browser does not support video. <a href="static/videos/geoart.mp4">Download the GeoART result.</a></video><figcaption>GeoART</figcaption></figure>
+    </div>
+    <p class="comparison-status" id="comparison-status" role="status" aria-live="polite"></p>
+  </div></section>
+
+  <section class="wrap section"><div class="prose" id="citation">
+    <div class="citation-head"><h2>BibTeX</h2><button id="copy" class="copy" type="button">Copy</button></div>
+    <pre><code id="bibtex">@misc{yang2026geoart,
+  title={GeoART: Geometry-Aware Refinement via Test-Time Scaling
+         for Camera-Conditioned Video Diffusion},
+  author={Yang, Liudi and Liu, Ziyuan},
+  year={2026},
+  eprint={2610.25273},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  doi={10.48550/arXiv.2610.25273}
+}</code></pre><p id="copy-status" role="status" aria-live="polite"></p>
+  </div></section>
+</main>
+<footer><p>GeoART · 3DV 2027</p><p>Page design adapted from the ConfCtrl project website.</p><a href="#">Back to top</a></footer>
+</body>
+</html>
